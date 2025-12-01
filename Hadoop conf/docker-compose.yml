@@ -11,6 +11,7 @@ services:
       - CLUSTER_NAME=hadoop-cluster
     volumes:
       - namenode:/hadoop/dfs/name
+      - ./hadoop-config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml
 
   datanode:
     image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
@@ -23,6 +24,7 @@ services:
       - HDFS_CONF_dfs_replication=1
     volumes:
       - datanode:/hadoop/dfs/data
+      - ./hadoop-config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml
     depends_on:
       - namenode
 
